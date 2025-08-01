@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/rmr-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Squire</title>
+    <meta name="description" content="Squire - Chat widget for property management company support" />
+    
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- SharePoint integration styles -->
+    <style>
+      /* Ensure the widget doesn't interfere with SharePoint */
+      #rmr-assistant-root {
+        font-family: 'Inter', system-ui, sans-serif;
+        position: fixed !important;
+        z-index: 9999 !important;
+        pointer-events: none;
+      }
+      
+      #rmr-assistant-root * {
+        box-sizing: border-box;
+      }
+      
+      /* Enable interactions only for the widget */
+      #rmr-assistant-root .chat-widget {
+        pointer-events: auto;
+      }
+      
+      /* Prevent conflicts with SharePoint styles */
+      #rmr-assistant-root .chat-widget * {
+        font-family: 'Inter', system-ui, sans-serif !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="rmr-assistant-root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- SharePoint compatibility script -->
+    <script>
+      // Ensure compatibility with SharePoint environment
+      if (typeof window !== 'undefined') {
+        // Prevent conflicts with SharePoint's JavaScript
+        window.RMRAssistantConfig = {
+          environment: 'sharepoint',
+          siteUrl: window.location.origin,
+          initialized: false
+        };
+        
+        // Listen for SharePoint page navigation
+        if (window.history && window.history.pushState) {
+          const originalPushState = window.history.pushState;
+          window.history.pushState = function() {
+            originalPushState.apply(window.history, arguments);
+            // Reinitialize widget after navigation
+            setTimeout(() => {
+              if (window.RMRAssistant && window.RMRAssistant.init) {
+                window.RMRAssistant.init();
+              }
+            }, 1000);
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

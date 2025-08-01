@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)https://reitmr.sharepoint.com/sites/rmrconnect -->
+<html lang="en-US" dir="ltr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="GENERATOR" content="Microsoft SharePoint (Service worker)">
+    <link rel="shortcut icon" href="https://reitmr.sharepoint.com/_layouts/15/images/favicon.ico?rev=43" type="image/vnd.microsoft.icon" id="favicon">
+    <meta name="theme-color" content="#ffffff">
+    <title>RMR Connect - Home</title>
+    
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+            background-color: #faf9f8;
+        }
+        
+        .SPPageChrome {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .spAppAndPropertyPanelContainer, .SPPageChrome-app {
+            height: 100%;
+            display: flex;
+            flex-grow: 1;
+        }
+        
+        /* SharePoint-specific styles to match the actual page */
+        .ms-welcomePage {
+            background-color: #faf9f8;
+            padding: 0;
+        }
+        
+        .ms-webpart-chrome {
+            margin-bottom: 20px;
+        }
+        
+        .ms-rte-layoutszone-outer {
+            padding: 0;
+        }
+        
+        /* SharePoint Hero Web Part */
+        .hero-webpart {
+            background: linear-gradient(135deg, #323130 0%, #201f1e 100%);
+            color: white;
+            padding: 48px 32px;
+            margin: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .hero-webpart h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0 0 16px 0;
+            line-height: 1.25;
+        }
+        
+        .hero-webpart p {
+            font-size: 18px;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        /* SharePoint Quick Links Web Part */
+        .quicklinks-webpart {
+            margin: 20px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1.6px 3.6px 0 rgba(0,0,0,.132), 0 0.3px 0.9px 0 rgba(0,0,0,.108);
+        }
+        
+        .quicklinks-header {
+            padding: 20px 20px 0 20px;
+        }
+        
+        .quicklinks-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: #323130;
+        }
+        
+        .quicklinks-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 20px;
+        }
+        
+        /* Responsive grid - matches SharePoint behavior */
+        @media (min-width: 640px) {
+            .quicklinks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .quicklinks-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .quicklink-item {
+            background: #f3f2f1;
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .quicklink-item:hover {
+            background: #edebe9;
+            border-color: #0078d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quicklink-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .quicklink-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+            color: #323130;
+        }
+        
+        .quicklink-description {
+            font-size: 12px;
+            color: #605e5c;
+            margin: 0;
+        }
+        
+        /* SharePoint News Web Part */
+        .news-webpart {
+            margin: 20px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1.6px 3.6px 0 rgba(0,0,0,.132), 0 0.3px 0.9px 0 rgba(0,0,0,.108);
+        }
+        
+        .news-header {
+            padding: 20px 20px 0 20px;
+        }
+        
+        .news-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            color: #323130;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 20px;
+        }
+        
+        /* Responsive grid - matches SharePoint behavior */
+        @media (min-width: 768px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .news-item {
+            border: 1px solid #edebe9;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+        
+        .news-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .news-item-header {
+            background: #0078d4;
+            color: white;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .news-item-content {
+            padding: 16px;
+            color: #323130;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .news-item-content p {
+            margin: 0;
+        }
+        
+        /* Ensure our chatbot appears above SharePoint elements */
+        #rmr-sidekick-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        #rmr-sidekick-container > * {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- SharePoint Page Structure -->
+    <div class="SPPageChrome">
+        <div class="spAppAndPropertyPanelContainer">
+            <div class="SPPageChrome-app">
+                <div class="ms-welcomePage">
+                    
+                    <!-- Hero Web Part -->
+                    <div class="ms-webpart-chrome">
+                        <div class="hero-webpart">
+                            <h1>Welcome to RMR Connect</h1>
+                            <p>Your gateway to company resources, news, and collaboration</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Links Web Part -->
+                    <div class="ms-webpart-chrome">
+                        <div class="quicklinks-webpart">
+                            <div class="quicklinks-header">
+                                <h2>Quick Links</h2>
+                            </div>
+                            <div class="quicklinks-grid">
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">🎫</div>
+                                    <h3 class="quicklink-title">AIR</h3>
+                                    <p class="quicklink-description">Asset Information Repository</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">💰</div>
+                                    <h3 class="quicklink-title">2025 Payroll Schedule</h3>
+                                    <p class="quicklink-description">View payroll dates</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">👥</div>
+                                    <h3 class="quicklink-title">ADP</h3>
+                                    <p class="quicklink-description">Human Resources Portal</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">📊</div>
+                                    <h3 class="quicklink-title">Argus</h3>
+                                    <p class="quicklink-description">Real Estate Analysis</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">💼</div>
+                                    <h3 class="quicklink-title">Benefits Hub</h3>
+                                    <p class="quicklink-description">Employee Benefits</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">📋</div>
+                                    <h3 class="quicklink-title">Company Policies</h3>
+                                    <p class="quicklink-description">Policies and Procedures</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">👤</div>
+                                    <h3 class="quicklink-title">HR</h3>
+                                    <p class="quicklink-description">Human Resources</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">🔧</div>
+                                    <h3 class="quicklink-title">IT Service Portal</h3>
+                                    <p class="quicklink-description">Technical Support</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">🏢</div>
+                                    <h3 class="quicklink-title">RMR Central</h3>
+                                    <p class="quicklink-description">Corporate Information</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">📝</div>
+                                    <h3 class="quicklink-title">VTS</h3>
+                                    <p class="quicklink-description">Leasing Platform</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">🏠</div>
+                                    <h3 class="quicklink-title">Yardi</h3>
+                                    <p class="quicklink-description">Property Management</p>
+                                </a>
+                                <a href="#" class="quicklink-item">
+                                    <div class="quicklink-icon">📈</div>
+                                    <h3 class="quicklink-title">Marketing Materials</h3>
+                                    <p class="quicklink-description">Brand Resources</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- News Web Part -->
+                    <div class="ms-webpart-chrome">
+                        <div class="news-webpart">
+                            <div class="news-header">
+                                <h2>Latest News</h2>
+                            </div>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-item-header">RMR's Matching Gift Program in Action: Jenn's Story</div>
+                                    <div class="news-item-content">
+                                        <p>Learn how our matching gift program is making a difference in our communities through employee contributions and corporate partnerships.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-item-header">June 2025 News in Review</div>
+                                    <div class="news-item-content">
+                                        <p>Catch up on the latest company updates, achievements, and milestones from June 2025 across all RMR departments.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-item-header">Summer 2025 Town Hall: Recap, Recording & Resources</div>
+                                    <div class="news-item-content">
+                                        <p>Access the recording and resources from our summer town hall meeting, including Q&A sessions and strategic updates.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-item-header">Inclusion at RMR</div>
+                                    <div class="news-item-content">
+                                        <p>In July, we recognize Disability Pride Month. Learn more about our inclusion initiatives and diversity programs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Squire Chatbot Container -->
+    <div id="rmr-sidekick-container"></div>
+    
+    <!-- React and Chatbot Scripts -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Squire Chatbot -->
+    <script>
+        // Simplified version of our chatbot for embedding
+        const { useState, useEffect } = React;
+        
+        function RMRSidekick() {
+            const [isOpen, setIsOpen] = useState(false);
+            const [messages, setMessages] = useState([
+                {
+                    id: '1',
+                    text: 'Good tidings, how may I be of assistance?',
+                    sender: 'assistant',
+                    timestamp: new Date()
+                }
+            ]);
+            const [inputValue, setInputValue] = useState('');
+            const [showQuickActions, setShowQuickActions] = useState(true);
+            
+            const quickActions = [
+                { text: 'Reset Password', icon: '🔐' },
+                { text: 'Yardi Help', icon: '🏢' },
+                { text: 'VPN Issues', icon: '🌐' },
+                { text: 'Time Off Request', icon: '📅' }
+            ];
+            
+            const handleQuickAction = (action) => {
+                setInputValue(action);
+                setShowQuickActions(false);
+                handleSendMessage(action);
+            };
+            
+            const handleSendMessage = (customMessage) => {
+                const messageText = customMessage || inputValue;
+                if (!messageText.trim()) return;
+                
+                const userMessage = {
+                    id: Date.now().toString(),
+                    text: messageText,
+                    sender: 'user',
+                    timestamp: new Date()
+                };
+                
+                setMessages(prev => [...prev, userMessage]);
+                setInputValue('');
+                setShowQuickActions(false);
+                
+                // Simple response logic
+                setTimeout(() => {
+                    const response = getResponse(messageText);
+                    const assistantMessage = {
+                        id: (Date.now() + 1).toString(),
+                        text: response,
+                        sender: 'assistant',
+                        timestamp: new Date()
+                    };
+                    setMessages(prev => [...prev, assistantMessage]);
+                }, 1000);
+            };
+            
+            const getResponse = (message) => {
+                const lowerMessage = message.toLowerCase();
+                
+                if (lowerMessage.includes('password') || lowerMessage.includes('reset')) {
+                    return `To reset your password:
+1. Go to https://reitmr.sharepoint.com/sites/rmrconnect
+2. Click "Forgot Password" 
+3. Enter your email address
+4. Check your email for reset instructions
+5. Follow the link and create a new password
+
+Need immediate help? Call IT at extension 5555.`;
+                }
+                
+                if (lowerMessage.includes('yardi')) {
+                    return `Yardi Approvals Process:
+1. Log into Yardi Voyager
+2. Go to Accounts Payable > Approval Queue
+3. Review pending items
+4. Click on item to view details
+5. Select Approve/Reject with comments
+6. Submit your decision
+
+For approval routing questions, contact your department manager.`;
+                }
+                
+                if (lowerMessage.includes('vpn')) {
+                    return `To connect to the RMR VPN:
+1. Open the VPN client on your device
+2. Enter your RMR credentials
+3. Select the RMR server location
+4. Click Connect
+
+Trouble connecting? Contact IT at extension 5555`;
+                }
+                
+                if (lowerMessage.includes('time off')) {
+                    return `To request time off:
+1. Log into ADP Workforce Now
+2. Click "Time Off" in the main menu
+3. Select "Request Time Off"
+4. Choose leave type (Vacation, Sick, Personal)
+5. Select your dates
+6. Submit for manager approval
+
+Check your balance in ADP under "Time Off Summary".`;
+                }
+                
+                return `I'm here to help with:
+
+• Password reset and login issues
+• Outlook setup and out of office messages  
+• VPN connection troubleshooting
+• Yardi approvals and workflows
+• Time off requests in ADP
+• Software installation requests
+• Printer troubleshooting
+
+For immediate assistance, call IT support at extension 5555.`;
+            };
+            
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter') {
+                    handleSendMessage();
+                }
+            };
+            
+            const chatStyles = {
+                container: {
+                    position: 'fixed',
+                    top: '24px',
+                    right: '24px',
+                    zIndex: 50
+                },
+                window: {
+                    backgroundColor: 'white',
+                    borderRadius: '8px',
+                    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+                    border: '1px solid #e5e7eb',
+                    marginTop: '16px',
+                    width: '288px',
+                    height: '320px',
+                    display: 'flex',
+                    flexDirection: 'column'
+                },
+                header: {
+                    backgroundColor: '#2563eb',
+                    color: 'white',
+                    padding: '16px',
+                    borderTopLeftRadius: '8px',
+                    borderTopRightRadius: '8px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center'
+                },
+                messages: {
+                    flex: 1,
+                    overflowY: 'auto',
+                    padding: '16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px'
+                },
+                message: {
+                    maxWidth: '240px',
+                    borderRadius: '8px',
+                    padding: '12px',
+                    fontSize: '14px'
+                },
+                userMessage: {
+                    backgroundColor: '#2563eb',
+                    color: 'white',
+                    marginLeft: 'auto'
+                },
+                assistantMessage: {
+                    backgroundColor: '#f3f4f6',
+                    color: '#374151'
+                },
+                input: {
+                    borderTop: '1px solid #e5e7eb',
+                    padding: '16px',
+                    display: 'flex',
+                    gap: '8px'
+                },
+                textInput: {
+                    flex: 1,
+                    padding: '8px 12px',
+                    border: '1px solid #d1d5db',
+                    borderRadius: '6px',
+                    outline: 'none'
+                },
+                sendButton: {
+                    backgroundColor: '#2563eb',
+                    color: 'white',
+                    padding: '8px 16px',
+                    borderRadius: '6px',
+                    border: 'none',
+                    cursor: 'pointer'
+                },
+                chatButton: {
+                    backgroundColor: 'black',
+                    color: 'white',
+                    borderRadius: '50%',
+                    padding: '12px',
+                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+                    border: 'none',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '48px',
+                    height: '48px'
+                },
+                speechBubble: {
+                    position: 'fixed',
+                    top: '80px',
+                    right: '24px',
+                    zIndex: 40,
+                    backgroundColor: 'white',
+                    borderRadius: '8px',
+                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+                    border: '1px solid #e5e7eb',
+                    padding: '8px',
+                    fontSize: '12px',
+                    color: '#374151'
+                },
+                quickActionsContainer: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px'
+                },
+                quickActionsGrid: {
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '8px'
+                },
+                quickActionButton: {
+                    backgroundColor: '#eff6ff',
+                    color: '#1d4ed8',
+                    padding: '8px 12px',
+                    borderRadius: '6px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    transition: 'background-color 0.2s'
+                }
+            };
+            
+            return React.createElement('div', { style: chatStyles.container },
+                // Chat Window
+                isOpen && React.createElement('div', { style: chatStyles.window },
+                    // Header
+                    React.createElement('div', { style: chatStyles.header },
+                        React.createElement('div', null,
+                            React.createElement('h3', { style: { margin: 0, fontWeight: '600' } }, 'Squire'),
+                            React.createElement('p', { style: { margin: 0, fontSize: '12px', opacity: 0.9 } }, 'Always at your side')
+                        ),
+                        React.createElement('button', 
+                            { 
+                                onClick: () => setIsOpen(false),
+                                style: { 
+                                    background: 'none', 
+                                    border: 'none', 
+                                    color: 'white', 
+                                    cursor: 'pointer',
+                                    fontSize: '16px'
+                                }
+                            }, 
+                            '✕'
+                        )
+                    ),
+                    
+                    // Messages
+                    React.createElement('div', { style: chatStyles.messages },
+                        ...messages.map(message => 
+                            React.createElement('div', 
+                                { 
+                                    key: message.id,
+                                    style: {
+                                        ...chatStyles.message,
+                                        ...(message.sender === 'user' ? chatStyles.userMessage : chatStyles.assistantMessage)
+                                    }
+                                },
+                                React.createElement('div', { style: { whiteSpace: 'pre-wrap' } }, message.text),
+                                React.createElement('div', 
+                                    { style: { fontSize: '10px', opacity: 0.7, marginTop: '4px' } },
+                                    message.timestamp.toLocaleTimeString()
+                                )
+                            )
+                        ),
+                        
+                        // Quick Actions
+                        showQuickActions && messages.length === 1 && React.createElement('div', { style: chatStyles.quickActionsContainer },
+                            React.createElement('p', { style: { fontSize: '12px', color: '#6b7280', textAlign: 'center', margin: 0 } }, 'Quick Actions:'),
+                            React.createElement('div', { style: chatStyles.quickActionsGrid },
+                                ...quickActions.map((action, index) =>
+                                    React.createElement('button',
+                                        {
+                                            key: index,
+                                            onClick: () => handleQuickAction(action.text),
+                                            style: chatStyles.quickActionButton,
+                                            onMouseOver: (e) => e.target.style.backgroundColor = '#dbeafe',
+                                            onMouseOut: (e) => e.target.style.backgroundColor = '#eff6ff'
+                                        },
+                                        React.createElement('span', null, action.icon),
+                                        React.createElement('span', null, action.text)
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    
+                    // Input
+                    React.createElement('div', { style: chatStyles.input },
+                        React.createElement('input', {
+                            type: 'text',
+                            value: inputValue,
+                            onChange: (e) => setInputValue(e.target.value),
+                            onKeyPress: handleKeyPress,
+                            placeholder: 'Type your question...',
+                            style: chatStyles.textInput
+                        }),
+                        React.createElement('button', {
+                            onClick: () => handleSendMessage(),
+                            disabled: !inputValue.trim(),
+                            style: {
+                                ...chatStyles.sendButton,
+                                opacity: inputValue.trim() ? 1 : 0.5,
+                                cursor: inputValue.trim() ? 'pointer' : 'not-allowed'
+                            }
+                        }, 'Send')
+                    )
+                ),
+                
+                // Chat Button
+                React.createElement('button', {
+                    onClick: () => setIsOpen(!isOpen),
+                    style: {
+                        ...chatStyles.chatButton,
+                        transform: isOpen ? 'scale(1)' : 'scale(1)'
+                    },
+                    onMouseOver: (e) => e.target.style.backgroundColor = '#374151',
+                    onMouseOut: (e) => e.target.style.backgroundColor = 'black'
+                }, '💬'),
+                
+                // Speech bubble
+                !isOpen && React.createElement('div', { style: chatStyles.speechBubble },
+                    'Looking for something?'
+                )
+            );
+        }
+        
+        // Render the chatbot
+        ReactDOM.render(React.createElement(RMRSidekick), document.getElementById('rmr-sidekick-container'));
+    </script>
+</body>
+</html>

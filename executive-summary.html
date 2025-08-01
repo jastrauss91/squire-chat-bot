@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squire - Executive Summary</title>
+    <style>
+        @page {
+            size: 8.5in 11in;
+            margin: 0.75in;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            color: #2c3e50;
+            font-size: 11pt;
+            background: white;
+        }
+        
+        .container {
+            max-width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400"><defs><pattern id="diagonal" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 30 L 60 30" stroke="rgba(255,255,255,0.02)" stroke-width="1"/></pattern></defs><rect width="1000" height="400" fill="url(%23diagonal)"/><polygon points="0,0 200,400 400,0 600,400 800,0 1000,400 1000,0" fill="rgba(255,255,255,0.015)" opacity="0.5"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 50px 40px;
+            margin-bottom: 0;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            transform: skewX(-20deg);
+        }
+        
+        .rmr-branding {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .project-section {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .project-section h1 {
+            font-size: 48pt;
+            font-weight: 100;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            color: white;
+        }
+        
+        .project-section .subtitle {
+            font-size: 16pt;
+            opacity: 0.8;
+            font-weight: 200;
+            letter-spacing: 1px;
+            color: white;
+        }
+        
+        .rmr-logo {
+            text-align: right;
+            margin-left: 40px;
+        }
+        
+        .rmr-logo .company-name {
+            font-size: 28pt;
+            font-weight: 300;
+            letter-spacing: 8px;
+            line-height: 0.9;
+            text-transform: uppercase;
+            color: white;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        
+        .rmr-logo .company-name .line {
+            display: block;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .rmr-logo .company-name .line::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: white;
+        }
+        
+        .rmr-website {
+            font-size: 12pt;
+            font-weight: 200;
+            letter-spacing: 2px;
+            color: white;
+            text-align: right;
+            margin-top: 10px;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 30px 40px;
+            background: white;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            color: #1a1a1a;
+            font-size: 16pt;
+            font-weight: 400;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #e5e5e5;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section p {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .feature-item {
+            background: #f8f8f8;
+            padding: 15px;
+            border-left: 4px solid #333333;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item h4 {
+            color: #1a1a1a;
+            font-size: 11pt;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .feature-item p {
+            font-size: 10pt;
+            margin: 0;
+            color: #4a4a4a;
+        }
+        
+        .tech-stack {
+            background: #f5f5f5;
+            padding: 18px;
+            border-radius: 6px;
+            margin-top: 12px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .tech-item {
+            display: inline-block;
+            background: white;
+            padding: 8px 14px;
+            margin: 4px 8px 4px 0;
+            border-radius: 20px;
+            font-size: 10pt;
+            font-weight: 500;
+            color: #2a2a2a;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .metric {
+            text-align: center;
+            background: #f8f8f8;
+            padding: 18px;
+            border-radius: 6px;
+            border-top: 4px solid #1a1a1a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        
+        .metric-value {
+            font-size: 20pt;
+            font-weight: 700;
+            color: #1a1a1a;
+            display: block;
+        }
+        
+        .metric-label {
+            font-size: 10pt;
+            color: #5a5a5a;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+        
+        .recommendations {
+            background: #f9f9f9;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            padding: 18px;
+            margin-top: 12px;
+        }
+        
+        .next-steps-section {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .recommendations-content {
+            flex: 1;
+        }
+        
+        .widget-preview {
+            flex-shrink: 0;
+            width: 280px;
+            text-align: center;
+        }
+        
+        .widget-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 1px solid #d0d0d0;
+        }
+        
+        .widget-preview .caption {
+            font-size: 9pt;
+            color: #5a5a5a;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .recommendations ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .recommendations li {
+            margin-bottom: 8px;
+            padding-left: 22px;
+            position: relative;
+            color: #2a2a2a;
+        }
+        
+        .recommendations li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #1a1a1a;
+            font-weight: bold;
+            font-size: 12pt;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px 40px;
+            border-top: 1px solid #d0d0d0;
+            margin-top: auto;
+            font-size: 10pt;
+            color: #5a5a5a;
+            background: #f8f8f8;
+        }
+        
+        @media print {
+            body { 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .container { height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="rmr-branding">
+                <div class="project-section">
+                    <h1>Squire</h1>
+                    <p class="subtitle">AI-Powered Internal Assistant & Information Hub</p>
+                </div>
+                <div class="rmr-logo">
+                    <div class="company-name">
+                        <span class="line">THE</span>
+                        <span class="line">RMR</span>
+                        <span class="line">GROUP</span>
+                    </div>
+                    <div class="rmr-website">WWW.RMRGROUP.COM</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>Executive Overview</h2>
+                <p>Squire is an intelligent internal assistant designed to transform how RMR Group employees access IT support, company information, and critical business data. By leveraging AI-powered conversational interfaces and seamless integration with our existing ServiceNow infrastructure, Squire reduces repetitive inquiries by up to 70% while providing instant, 24/7 support to all employees across departments.</p>
+                <p>Beyond traditional IT support, Squire serves as a comprehensive knowledge hub for company communications, investor relations data, and departmental resources. The solution addresses the growing demand for self-service access to information, enabling both IT teams and non-technical departments to focus on strategic initiatives while ensuring employees receive immediate assistance with common requests, company updates, and business intelligence needs.</p>
+                <p>Departments without ServiceNow access particularly benefit from Squire's ability to handle repetitive questions, while executives and analysts gain instant access to investor relations data without navigating multiple websites or searching through email archives.</p>
+            </div>
+            
+            <div class="two-column">
+                <div class="section">
+                    <h2>Key Features & Benefits</h2>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <h4>🤖 AI Chat Assistant</h4>
+                            <p>Natural language processing for intuitive user interactions</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📋 ServiceNow Integration</h4>
+                            <p>Automated ticket creation and routing to appropriate teams</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🔐 Access Management</h4>
+                            <p>Streamlined application access requests with approval workflows</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📊 Analytics Dashboard</h4>
+                            <p>Real-time insights into support trends and user satisfaction</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🏢 SharePoint Embedded</h4>
+                            <p>Seamless integration within existing RMR Connect platform</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📱 Multi-Platform</h4>
+                            <p>Responsive design for desktop, tablet, and mobile access</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🏛️ Departmental Support</h4>
+                            <p>Reduces repetitive questions for non-IT departments without ServiceNow access</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📢 Company Communications</h4>
+                            <p>Instant access to company events, newsletters, and announcements</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>📈 Investor Relations Hub</h4>
+                            <p>Quick access to financial data, earnings reports, and press releases</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Technical Implementation</h2>
+                    <p>Built on modern web technologies with enterprise-grade security and scalability in mind. The application leverages Microsoft's ecosystem for authentication and data storage while providing a React-based frontend for optimal user experience. Integration points include company communication systems, investor relations databases, and multiple data sources for comprehensive information access.</p>
+                    <div class="tech-stack">
+                        <div class="tech-item">React 18 + TypeScript</div>
+                        <div class="tech-item">Vite Build System</div>
+                        <div class="tech-item">Tailwind CSS</div>
+                        <div class="tech-item">ServiceNow REST API</div>
+                        <div class="tech-item">Microsoft Graph API</div>
+                        <div class="tech-item">Active Directory SSO</div>
+                        <div class="tech-item">SharePoint Online</div>
+                        <div class="tech-item">Azure Cloud Services</div>
+                        <div class="tech-item">Exchange Online Integration</div>
+                        <div class="tech-item">Financial Data APIs</div>
+                        <div class="tech-item">Content Management System</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Business Value & Impact</h2>
+                <div class="metrics">
+                    <div class="metric">
+                        <span class="metric-value">70%</span>
+                        <div class="metric-label">Reduction in Repetitive Inquiries</div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">24/7</span>
+                        <div class="metric-label">Information Availability</div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-value">$240K</span>
+                        <div class="metric-label">Annual Productivity Savings</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px;">Target users include all RMR Group employees across IT, Accounting, Property Management, HR, Executive, and Investor Relations departments. Beyond traditional IT support, Squire serves departments that frequently handle repetitive questions but lack ServiceNow access, provides instant company communication access eliminating email searches, and delivers immediate investor relations data without navigating multiple websites or locating press release emails.</p>
+                <p style="margin-top: 10px;"><strong>Key Business Benefits:</strong> Reduces administrative overhead for HR and department managers, accelerates executive decision-making through instant data access, and improves employee satisfaction by eliminating information search friction across all company communications and financial data.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Next Steps & Recommendations</h2>
+                <div class="next-steps-section">
+                    <div class="recommendations-content">
+                        <div class="recommendations">
+                            <ul>
+                                <li><strong>Phase 1 (Q1 2026):</strong> Deploy pilot version to IT, Accounting, and HR departments with basic Q&A capabilities (75 users)</li>
+                                <li><strong>Phase 2 (Q2 2026):</strong> Company-wide rollout with full ServiceNow integration and company communications hub</li>
+                                <li><strong>Phase 3 (Q3 2026):</strong> Advanced analytics, investor relations data integration, and AI model refinement</li>
+                                <li><strong>Immediate Action:</strong> Approve development resources, ServiceNow API access, and company data integration permissions</li>
+                                <li><strong>Budget Allocation:</strong> $105K development cost with enhanced ROI through cross-departmental productivity gains</li>
+                                <li><strong>Content Strategy:</strong> Establish protocols for company communication feeds and investor relations data updates</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget-preview">
+                        <img src="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="Squire Chat Widget">
+                        <div class="caption">Live Squire Chat Interface</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>The RMR Group</strong> • Internal IT Innovation Initiative • Confidential Document • Generated January 2026</p>
+        </div>
+    </div>
+</body>
+</html>
